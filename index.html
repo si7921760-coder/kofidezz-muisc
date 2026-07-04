@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KOFFII DEZZ — Music & Videos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#FFD700;--bg:#0b0b0b;--muted:#999}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Poppins,system-ui,Arial;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:#050505;border-bottom:1px solid rgba(255,255,255,0.04);position:sticky;top:0;z-index:40}
+    header h1{color:var(--gold);font-size:18px;margin:0}
+    nav{display:flex;gap:16px}
+    nav a{color:#ddd;text-decoration:none;font-weight:600}
+    .container{max-width:1200px;margin:0 auto;padding:36px 6%}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero .intro h2{font-size:36px;margin:0 0 12px}
+    .hero .intro p{color:var(--muted);line-height:1.5}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--gold);color:#000;padding:12px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+
+    /* Player card */
+    .player{background:#0f0f0f;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .player img{width:100%;height:230px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .tracks{display:flex;flex-direction:column;gap:10px}
+    .track{display:flex;align-items:center;gap:10px}
+    .track button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--gold);padding:8px 12px;border-radius:8px;cursor:pointer}
+
+    /* Gallery */
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:10px;display:block;cursor:pointer}
+
+    /* Videos grid */
+    .videos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .video-card{background:#0f0f0f;border-radius:10px;overflow:hidden}
+    .video-card video{width:100%;height:160px;object-fit:cover;display:block}
+    .video-card .meta{padding:10px;font-size:14px;color:var(--muted)}
+
+    footer{padding:30px 6%;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03);margin-top:48px}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:60;visibility:hidden;opacity:0;transition:opacity .2s}
+    .lightbox.open{visibility:visible;opacity:1}
+    .lightbox img{max-width:90%;max-height:90%;border-radius:8px}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.player{order:2}.hero .intro{order:1}}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>KOFFII DEZZ</h1>
+  <nav>
+    <a href="#music">Music</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#videos">Videos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="intro">
+      <h2 id="hero-title">KOFFII DEZZ — Official Music</h2>
+      <p>Contemporary Ghanaian artist blending energetic rhythms with vivid storytelling. Stream, watch videos, and view the gallery below.</p>
+      <div class="cta">
+        <a href="https://audiomack.com/koffii-dezz-69a70bcbc849e"><button class="btn">Listen on Audiomack</button></a>
+        <button id="open-player" class="btn" style="background:#222;color:var(--gold)">Open Player</button>
+      </div>
+    </div>
+
+    <aside class="player" aria-label="player card">
+      <img src="images/koffii1.jpg" alt="Koffii Dezz" data-fallback="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=60">
+      <div class="tracks">
+        <div class="track"><button data-src="audio/track1.mp3">▶ Play</button><div style="flex:1;color:var(--muted);padding-left:8px">Featured Track 1</div></div>
+        <div class="track"><button data-src="audio/track2.mp3">▶ Play</button><div style="flex:1;color:var(--muted);padding-left:8px">Featured Track 2</div></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="gallery" style="margin-top:36px">
+    <div class="section-title"><h3 class="title">Photo Gallery</h3><div style="color:var(--muted)">Click images to view</div></div>
+    <div class="gallery-grid">
+      <img src="images/koffii1.jpg" alt="gallery-1" data-fallback="https://images.unsplash.com/photo-1507878866276-a947ef722fee?auto=format&fit=crop&w=1200&q=60">
+      <img src="images/koffii2.jpg" alt="gallery-2" data-fallback="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=60">
+      <img src="images/koffii3.jpg" alt="gallery-3" data-fallback="https://images.unsplash.com/photo-1511376777868-611b54f68947?auto=format&fit=crop&w=1200&q=60">
+      <img src="images/koffii4.jpg" alt="gallery-4" data-fallback="https://images.unsplash.com/photo-1531123414780-f853e9a38f6d?auto=format&fit=crop&w=1200&q=60">
+    </div>
+  </section>
+
+  <section id="videos" style="margin-top:36px">
+    <div class="section-title"><h3 class="title">Videos</h3><div style="color:var(--muted)">Tap to play, or view inline</div></div>
+    <div class="videos-grid">
+      <div class="video-card">
+        <video controls playsinline muted loop poster="images/koffii1.jpg">
+          <source src="videos/video1.mp4" type="video/mp4">
+          <p>Your browser doesn't support HTML5 video.</p>
+        </video>
+        <div class="meta">Official Video 1</div>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline muted loop poster="images/koffii2.jpg">
+          <source src="videos/video2.mp4" type="video/mp4">
+          <p>Your browser doesn't support HTML5 video.</p>
+        </video>
+        <div class="meta">Official Video 2</div>
+      </div>
+
+      <!-- remote fallback versions will be attempted in JS if local files are missing -->
+      <div class="video-card">
+        <video controls playsinline muted loop poster="images/koffii3.jpg">
+          <source src="videos/video3.mp4" type="video/mp4">
+        </video>
+        <div class="meta">Live Performance</div>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline muted loop poster="images/koffii4.jpg">
+          <source src="videos/video4.mp4" type="video/mp4">
+        </video>
+        <div class="meta">Behind the Scenes</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:36px">
+    <h3 class="title">Follow</h3>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn" style="background:#222;color:var(--gold)" href="https://audiomack.com/koffii-dezz-69a70bcbc849e">Audiomack</a>
+      <a class="btn" style="background:#222;color:var(--gold)" href="https://www.instagram.com/quophi_dez1">Instagram</a>
+      <a class="btn" style="background:#222;color:var(--gold)" href="https://www.tiktok.com/@dez_68">TikTok</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-hidden="true"><img src="" alt="expanded image"></div>
+
+<footer>
+  © 2026 KOFFII DEZZ — All rights reserved
+</footer>
+
+<script>
+// Media validation: images fallback and lightbox
+document.addEventListener('DOMContentLoaded', ()=>{
+  // images: replace if broken
+  document.querySelectorAll('img[data-fallback]').forEach(img=>{
+    const fallback = img.dataset.fallback;
+    if(!img.complete){
+      img.addEventListener('error', ()=> img.src = fallback);
+      // also attempt to preload to detect failure
+      const tester = new Image();
+      tester.onload = ()=>{};
+      tester.onerror = ()=> img.src = fallback;
+      tester.src = img.src;
+    } else if(img.naturalWidth === 0){
+      img.src = fallback;
+    }
+  });
+
+  // Lightbox for gallery
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = lightbox.querySelector('img');
+  document.querySelectorAll('.gallery-grid img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lbImg.src = img.src; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false');
+    });
+  });
+  lightbox.addEventListener('click', ()=>{ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; });
+
+  // Videos: if local source fails, swap to remote fallback
+  const remoteFallback = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+  document.querySelectorAll('video').forEach(v=>{
+    v.addEventListener('error', ()=>{
+      // try to swap to remote fallback if not already
+      const first = v.querySelector('source');
+      if(first && !first.dataset.fallbackTried){
+        first.dataset.fallbackTried = '1';
+        first.src = remoteFallback;
+        v.load();
+        v.play().catch(()=>{});
+      } else {
+        // show poster only
+        v.style.display = 'none';
+        const parent = v.parentElement;
+        const msg = document.createElement('div');
+        msg.style.padding='18px'; msg.style.color='var(--muted)';
+        msg.textContent = 'Video not available. Click to open source.';
+        const link = document.createElement('a'); link.href = first ? first.src : '#'; link.textContent = ' Open'; link.style.color='var(--gold)'; link.target='_blank';
+        msg.appendChild(link);
+        parent.appendChild(msg);
+      }
+    });
+    // try to autoplay muted (modern browsers allow muted autoplay)
+    v.muted = true; v.play().catch(()=>{});
+  });
+
+  // Small audio player logic (play buttons)
+  document.querySelectorAll('.track button').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const src = btn.dataset.src;
+      if(!src) return;
+      let audio = document.getElementById('global-audio');
+      if(!audio){ audio = document.createElement('audio'); audio.id='global-audio'; audio.controls=true; audio.style.width='100%'; document.querySelector('.player').appendChild(audio); }
+      audio.src = src; try{ await audio.play(); }catch(e){ /* needs user gesture */ }
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
